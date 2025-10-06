@@ -1,6 +1,7 @@
 // src/components/AnimeCard.jsx
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 // ไอคอนรูปดาว SVG สำหรับคะแนน
 const StarIcon = () => (
@@ -23,47 +24,50 @@ function Card({ anime }) {
   // Destructuring props
   const { ID, name, img, score } = anime; 
   return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-lg 
-                   hover:shadow-gray-300/50 transition-shadow duration-300">
-      {/* ส่วนรูปภาพ */}
-      <div className="relative">
-        <img 
-          src={img} 
-          alt={`Poster of ${name}`} 
-          className="w-full h-80 object-cover" // ความสูง h-80
-        />
-        {/* ป้ายคะแนน ย้ายไปมุมซ้ายบน */}
-        <div className="absolute top-2 left-2 bg-black bg-opacity-70 px-3 py-1 rounded-full flex items-center space-x-1">
-          <StarIcon />
-          <span className="text-white font-bold text-sm">{score}</span> {/* คะแนนตัวเล็กลง */}
+    <Link to={`/anime/${ID}`} className="block">
+      <div className="bg-white rounded-lg overflow-hidden shadow-lg 
+                     hover:shadow-gray-300/50 transition-all duration-300 
+                     hover:scale-105 transform cursor-pointer">
+        {/* ส่วนรูปภาพ */}
+        <div className="relative">
+          <img 
+            src={img} 
+            alt={`Poster of ${name}`} 
+            className="w-full h-80 object-cover" // ความสูง h-80
+          />
+          {/* ป้ายคะแนน ย้ายไปมุมซ้ายบน */}
+          <div className="absolute top-2 left-2 bg-black bg-opacity-70 px-3 py-1 rounded-full flex items-center space-x-1">
+            <StarIcon />
+            <span className="text-white font-bold text-sm">{score}</span> {/* คะแนนตัวเล็กลง */}
+          </div>
         </div>
-      </div>
 
-      {/* ส่วนชื่อเรื่องและข้อมูลด้านล่าง */}
-      <div className="p-4">
-        {/* ชื่อเรื่อง */}
-        <h3 
-          className="text-gray-900 font-bold text-xl h-20 leading-tight truncate-lines-2 mb-4" // ชื่อตัวใหญ่ขึ้น และให้แสดงได้ 2 บรรทัด
-          title={name} // แสดงชื่อเต็มเมื่อเอาเมาส์ไปชี้
-        >
-          {name}
-        </h3>
+        {/* ส่วนชื่อเรื่องและข้อมูลด้านล่าง */}
+        <div className="p-4">
+          {/* ชื่อเรื่อง */}
+          <h3 
+            className="text-gray-900 font-bold text-xl h-20 leading-tight truncate-lines-2 mb-4" // ชื่อตัวใหญ่ขึ้น และให้แสดงได้ 2 บรรทัด
+            title={name} // แสดงชื่อเต็มเมื่อเอาเมาส์ไปชี้
+          >
+            {name}
+          </h3>
 
-        {/* ID และคะแนนด้านล่าง */}
-        <div className="flex justify-between items-center text-sm">
-          {/* ID Card */}
-          <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">
-            ID: {ID}
-          </span>
-          
-          {/* คะแนนด้านล่าง */}
-          <div className="flex items-center space-x-1 text-gray-600">
-            <StarIcon /> {/* ใช้ไอคอนดาวตัวเล็ก */}
-            <span>{score}</span>
+          {/* ID และคะแนนด้านล่าง */}
+          <div className="flex justify-between items-center text-sm">
+            {/* ID Card */}
+            <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+              ID: {ID}
+            </span>
+            
+            {/* คะแนนด้านล่าง */}
+            <div className="flex items-center space-x-1 text-gray-600">
+              <StarIcon /> {/* ใช้ไอคอนดาวตัวเล็ก */}
+              <span>{score}</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

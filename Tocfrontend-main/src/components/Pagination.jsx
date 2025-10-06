@@ -17,7 +17,7 @@ function Pagination({ currentPage,  onPageChange }) {
 
   return (
     
-    <div className="flex justify-center items-center space-x-4 mt-8">
+    <div className="flex justify-center items-center space-x-4 ">
       <button
         onClick={handlePrev}
         disabled={currentPage === 1}
